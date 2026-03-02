@@ -1,0 +1,56 @@
+<div class="container">
+    <h1 class="mt-2">Blogpost</h1>
+
+
+
+
+    <div class="d-flex justify-content-end mt-3">
+        <a class="btn btn-primary mb-3" [routerLink]="['/admin/blogposts/add']">Create New Blogpost</a>
+    </div>
+
+
+    <div>
+        @if(isLoading()) {
+        <div class="d-flex justify-content-center mt-5">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+        }@else {
+        @if(error()){
+        <p class="d-block justify-content-center">data fetching failed...</p>
+        }@else{
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Short Description</th>
+                    <th>isVisible</th>
+                    <th>Category</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (item of values(); track item.id) {
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.shortDescription }}</td>
+                    <td>{{ item.isVisible }}</td>
+                    
+                        <td>
+                            @for (category of item.categories; track category.id) {
+                            <span class="badge badge-sm bg-primary p-1 ">{{ category.name }}</span>
+                            }
+                        </td>
+                        <td><a class="btn btn-sm btn-secondary" [routerLink]="['/admin/blogposts/edit', item.id]">Edit</a></td>
+                </tr>
+                }
+            </tbody>
+
+
+        </table>
+        }
+        }
+    </div>
+</div>

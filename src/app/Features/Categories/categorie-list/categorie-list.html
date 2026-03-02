@@ -1,0 +1,45 @@
+<div class="container ">
+    <h2 class="mt-4">Categories List</h2>
+    <div class="d-flex justify-content-end">
+        <a class="btn btn-primary mb-3" [routerLink]="['/admin/categories/add']">Create New Category</a>
+    </div>
+
+
+    <div>
+        @if(isLoading()){
+        <p>Loading...</p>
+        }@else {
+        @if(isError()){
+        <p>failed to fetch the data </p>
+        }@else {
+
+        <table class="table table-bordered mt-4">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Category Name</th>
+                    <th>UrlHandle</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (category of values(); track category.id) {
+                    <tr>
+                        <td>{{category.id}}</td>
+                        <td>{{category.name}}</td>
+                        <td>{{category.urlhandle}}</td>
+                        <td>
+                            <a class="btn btn-secondary btn-sm" [routerLink]="['/admin/categories/edit/', category.id]">Edit</a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+
+        }
+        }
+    </div>
+</div>

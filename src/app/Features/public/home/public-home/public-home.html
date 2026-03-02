@@ -1,0 +1,37 @@
+
+<div class="container ">
+
+    @if (isLoading()) {
+    <div class=" d-flex flex-column justify-content-center ">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+    }@else {
+    <div class="row ">
+        @for (blog of RefResponse(); track blog.id) {
+
+        <div class="col-md-6 mb-6 gap-3 row-gap-2 mt-4">
+            <div class="card h-100">
+
+                <img [src]="blog.featuredImageUrl" class="card-img-top" alt="Blog Image"
+                    style="height:200px; object-fit:cover;" />
+
+                <div class="card-body">
+                    <h5 class="card-title">{{blog.title}}</h5>
+                    <p class="card-text">{{blog.shortDescription}}</p>
+                    <a  [routerLink]="['admin/blogdetails', blog.urlhandle]"  class="btn btn-primary">Read More</a>
+                </div>
+
+            </div>
+        </div>
+
+
+        }
+    </div>
+
+    }
+
+
+
+</div>
